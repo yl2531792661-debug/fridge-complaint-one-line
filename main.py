@@ -17,6 +17,7 @@ ENTRY = 'Complaint filed: someone keeps putting an empty milk carton back inside
 def main() -> None:
     assert 1 <= len(ENTRY) <= 280, "entry must be 1 to 280 characters"
     assert ENTRY.strip(), "entry must not be only white space"
+    assert "museum of disappointment" in ENTRY and "milk carton" in ENTRY, "complaint must keep the carton and the museum"
     assert "\n" not in ENTRY, "entry must be one line"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -28,4 +29,5 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
-# Revision: entry re-read once for timing; the last beat stays.
+# Final note: an empty milk carton put back inside is not storage,
+# it is a museum of disappointment.
